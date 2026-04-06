@@ -14,9 +14,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/norihiro/obs-loudness-dock.git
-        tag: 0.4.1
-      - type: patch
-        path: project-name.patch
+        tag: 0.5.1
+        commit: 6f853ddd64a877fef7e1f74b752f3f59ca8bb3eb
       - type: file
         path: com.obsproject.Studio.Plugin.LoudnessDock.metainfo.xml
 
@@ -26,6 +25,7 @@ modules:
       - -DLINUX_PORTABLE=OFF
       - -DCMAKE_SKIP_RPATH:BOOL=ON
       - -DQT_VERSION=6
+      - -DINSTALL_LICENSE_FILES:BOOL=OFF
 
     post-install:
       - install -Dm0644 --target-directory=${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml
